@@ -947,20 +947,6 @@
     duration: { key: "dur", text: Scratch.translate("(dur) Duration") },
   };
 
-  /**
-   * 
-   * @param {string} path 
-   * @returns 
-   */
-  const loadExtension = (path) => {
-    // @ts-ignore
-    if (Scratch.vm.extensionManager.workerURLs.include("http://localhost:8000/midi/synth.js")){ // Dev
-      Scratch.vm.extensionManager.loadExtensionURL(`http://localhost:8000/${path}.js`);
-    } else { // Desktop/Website
-      Scratch.vm.extensionManager.loadExtensionURL(`https://extensions.turbowarp.org/${path}.js`);
-    }
-  }
-
   //#endregion utils
 
   //#region wrapper
@@ -2017,17 +2003,6 @@
               },
             },
           },
-          {
-            func: "addMIDISynthExtension",
-            text: Scratch.translate("Add the MIDI Synth Extension"),
-            blockType: Scratch.BlockType.BUTTON,
-          },
-          {
-            opcode: "addMIDISynthExtension",
-            text: Scratch.translate("Add the MIDI Synth Extension"),
-            blockType: Scratch.BlockType.COMMAND,
-            hideFromPalette: true,
-          },
         ],
         menus: {
           EVENT_TYPES: {
@@ -2762,15 +2737,6 @@
         : normalizeType(event.type);
       if (!event.type && event.pitch) event.type = "note";
       return event ? midiToString(event) : "";
-    }
-
-    addMIDISynthExtension(extension = null){
-      if (extension){
-        this.synth = extension;
-        // refresh menus
-      } else {
-        loadExtension("midi/synth");
-      }
     }
   }
 
